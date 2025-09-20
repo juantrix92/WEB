@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>M6 — WEB (similar a anexos)</title>
+<style>
+/* —— Look & grid —— */
+*{box-sizing:border-box} html,body{margin:0;padding:0;font-family:ui-sans-serif,system-ui;background:#0B1220;color:#EAF2FF}
+.wrapper{max-width:1200px;margin:0 auto;padding:16px}
+.header{position:sticky;top:0;height:64px;background:rgba(9,13,20,.6);backdrop-filter:blur(6px);border-bottom:1px solid #1f2a44}
+.header .bar{display:flex;justify-content:space-between;align-items:center;height:100%}
+.logo{font-weight:800;letter-spacing:.5px}
+.nav a{text-decoration:none;color:#EAF2FF;padding:8px 10px;border-radius:10px}
+.nav a.active,.nav a:hover{background:#3B82F6}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:#0f172a;border:1px solid #1f2a44;border-radius:16px;padding:14px}
+.h2{font-size:16px;margin:0 0 8px 0}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid #324463;background:#132036;color:#EAF2FF;text-decoration:none;cursor:pointer}
+.btn.primary{background:#3B82F6;border-color:#3B82F6;color:white}
+.input,.select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2b3d61;background:#0b1220;color:#EAF2FF}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.small{color:#94a3b8;font-size:12px}
+.list .item{display:flex;justify-content:space-between;border-bottom:1px dashed #1f2a44;padding:8px 0}
+.badge{border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:11px;color:#93c5fd}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.toggle .pill{width:42px;height:22px;border-radius:999px;background:#0b1220;border:1px solid #2b3d61;position:relative}
+.toggle .dot{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:999px;background:#64748B;transition:.2s}
+.toggle.on .dot{left:22px;background:#10B981}
+.section-title{font-weight:700;letter-spacing:.3px;margin:6px 0 8px}
+.clockbox{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.am-pm{display:flex;gap:8px}
+
+/* —— Comentarios —— */
+.comment-fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#10B981;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.comment-panel{position:fixed;right:16px;bottom:84px;width:340px;max-height:60vh;overflow:auto;background:#0f172a;border:1px solid #1f2a44;border-radius:16px;display:none}
+.comment-panel header{padding:10px 14px;border-bottom:1px solid #1f2a44;font-weight:700}
+.comment-panel .body{padding:10px 14px}
+.comment{background:#111b31;border:1px solid #1f2a44;border-radius:10px;padding:8px;margin-bottom:8px}
+
+/* —— Export PDF —— */
+.toolbar{position:sticky;top:64px;background:#0B1220;border-bottom:1px solid #1f2a44;z-index:5;padding:8px 16px}
+.print-mode [data-route]{display:block !important;margin:12px 0}
+.print-mode .header,.print-mode .toolbar{display:none}
+@media print{
+  [data-route]{break-after:page}
+  .header,.toolbar,.comment-fab,.comment-panel{display:none !important}
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+  <div class="wrapper bar">
+    <div class="logo">LOGO</div>
+    <nav class="nav">
+      <a href="#" data-goto="home" class="active">Home</a>
+      <a href="#" data-goto="history">History</a>
+      <a href="#" data-goto="settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="wrapper" style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+    <div class="small">M6 — WEB prototype (similar a anexos)</div>
+    <div style="display:flex;gap:8px">
+      <a class="btn" data-goto="login">Ir a Login / Create Account</a>
+      <a class="btn" data-goto="new-alarm">Ir a New Alarm</a>
+      <a class="btn" data-goto="preferences">Ir a Preferences</a>
+      <a class="btn" id="exportBtn">Export PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- Screens -->
+<section id="home" data-route>
+  <div class="wrapper">
+    <div class="grid">
+      <div class="card" style="grid-column:1 / span 12;">
+        <div class="section-title">Upconming races</div>
+        <div class="small">8:00 AM</div>
+      </div>
+
+      <div class="card" style="grid-column:1 / span 6;">
+        <div class="section-title">HISTORY</div>
+        <div class="list">
+          <div class="item"><span>City Half Marathon</span><span class="small">Feb 24, 7:00AM &nbsp;<span class="badge">miss</span></span></div>
+          <div class="item"><span>Beach Run 5K</span><span class="small">June 12, 7:00AM</span></div>
+          <div class="item"><span>Autumn Fun Run</span><span class="small">Octber 1, 7:00AM</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column:7 / span 6;">
+        <div class="section-title">Next Alarm</div>
+        <div class="clockbox">
+          <div class="card"><div class="h2">20</div><div class="small">Hour</div></div>
+          <div class="card"><div class="h2">00</div><div class="small">Minute</div></div>
+        </div>
+        <div class="am-pm" style="margin:10px 0">
+          <a class="btn">AM</a><a class="btn">PM</a>
+        </div>
+        <a class="btn primary">New Alarm OK</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history" data-route style="display:none">
+  <div class="wrapper">
+    <div class="section-title">HISTORY</div>
+    <div class="card list">
+      <div class="item"><span>City Half Marathon</span><span class="small">Feb 24, 7:00AM &nbsp;<span class="badge">miss</span></span></div>
+      <div class="item"><span>Beach Run 5K</span><span class="small">June 12, 7:00AM</span></div>
+      <div class="item"><span>Autumn Fun Run</span><span class="small">Octber 1, 7:00AM</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="settings" data-route style="display:none">
+  <div class="wrapper">
+    <div class="card list">
+      <div class="item"><span>Link account</span><span class="small"></span></div>
+      <div class="item"><span>Notifications</span><span class="small"></span></div>
+      <div class="item"><span>Preferences</span><span class="small"></span></div>
+      <div class="item"><span>History</span><span class="small"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="preferences" data-route style="display:none">
+  <div class="wrapper">
+    <div class="card">
+      <div class="section-title">Preferences</div>
+      <div class="kv"><span>Sound enable</span><span class="toggle on" data-toggle><span class="pill"><span class="dot"></span></span> ON/OF</span></div>
+      <div class="kv"><span>Vibration</span><span class="toggle" data-toggle><span class="pill"><span class="dot"></span></span> ON/OF</span></div>
+      <div class="kv"><span>Default alarm</span><span>7:00 AM</span></div>
+      <div style="margin-top:10px"><a class="btn primary">Save </a></div>
+    </div>
+  </div>
+</section>
+
+<section id="login" data-route style="display:none">
+  <div class="wrapper">
+    <div class="grid">
+      <div class="card" style="grid-column:4 / span 6">
+        <div class="section-title">Log in</div>
+        <input class="input" placeholder="Email"/>
+        <input class="input" placeholder="Name"/>
+        <div class="row"><a class="btn primary" data-goto="home">Login</a></div>
+      </div>
+      <div class="card" style="grid-column:4 / span 6">
+        <div class="section-title">Create Account</div>
+        <input class="input" placeholder="Email"/>
+        <input class="input" placeholder="Name"/>
+        <div class="row">
+          <a class="btn primary" data-goto="home">Sing Up</a>
+          <a class="btn" data-goto="login">Log in</a>
+        </div>
+        <div class="small" style="margin-top:6px">Alredy have account? Log in</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="new-alarm" data-route style="display:none">
+  <div class="wrapper">
+    <div class="card">
+      <div class="section-title">New Alarm</div>
+      <div class="kv"><span>Time</span><span>7:00 AM</span></div>
+      <div class="kv"><span>Race</span><span>City Half Marathon</span></div>
+      <div class="kv"><span>Vibration</span><span class="toggle" data-toggle><span class="pill"><span class="dot"></span></span> ON/OF</span></div>
+      <div class="kv"><span>Sound</span><span>Beep</span></div>
+      <div style="margin-top:10px"><a class="btn primary">Save </a></div>
+    </div>
+  </div>
+</section>
+
+<section id="details" data-route style="display:none">
+  <div class="wrapper">
+    <div class="card">
+      <div class="section-title">Upcoming alarm</div>
+      <div class="kv"><span>Enabled</span><span class="toggle on" data-toggle><span class="pill"><span class="dot"></span></span> ON/OF</span></div>
+      <div class="h2">7:00 AM</div>
+      <div class="kv"><span>Race</span><span>City Half Marathon</span></div>
+      <div class="kv"><span>Vibration</span><span class="toggle" data-toggle><span class="pill"><span class="dot"></span></span> ON/OF</span></div>
+      <div class="kv"><span>Sound</span><span>Beep</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Comentarios -->
+<div class="comment-fab">+</div>
+<div class="comment-panel">
+  <header>Comentarios</header>
+  <div class="body">
+    <div class="comment-list"></div>
+    <form class="comment-form">
+      <textarea rows="3" class="input" placeholder="Escribe un comentario sobre esta pantalla..."></textarea>
+      <button class="btn primary" type="submit">Agregar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const routes=[...document.querySelectorAll('[data-route]')].map(s=>s.id);
+function show(r){routes.forEach(x=>{const el=document.getElementById(x); if(el) el.style.display=(x===r)?'block':'none';});
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active', a.dataset.goto===r));
+localStorage.setItem('route', r);}
+document.querySelectorAll('[data-goto]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();show(el.dataset.goto);}));
+show(localStorage.getItem('route')||'home');
+document.querySelectorAll('[data-toggle]').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
+const fab=document.querySelector('.comment-fab'), panel=document.querySelector('.comment-panel');
+const list=document.querySelector('.comment-list'), form=document.querySelector('.comment-form');
+function getC(){return JSON.parse(localStorage.getItem('comments')||'[]')}
+function setC(a){localStorage.setItem('comments', JSON.stringify(a))}
+function renderC(){list.innerHTML=''; getC().forEach(c=>{const d=document.createElement('div'); d.className='comment'; d.innerHTML=`<b>${c.screen}</b> — ${c.text}<div class='small'>${new Date(c.ts).toLocaleString()}</div>`; list.appendChild(d);});}
+if(fab){fab.addEventListener('click',()=>{panel.style.display=(panel.style.display==='block'?'none':'block'); renderC();});}
+if(form){form.addEventListener('submit',e=>{e.preventDefault(); const scr=document.querySelector('[data-route]:not([style*="display: none"])').id; const t=form.querySelector('textarea').value.trim(); if(!t) return; const a=getC(); a.push({screen:scr,text:t,ts:Date.now()}); setC(a); form.reset(); renderC();});}
+document.getElementById('exportBtn').addEventListener('click',()=>{document.body.classList.add('print-mode'); routes.forEach(id=>document.getElementById(id).style.display='block'); window.print(); setTimeout(()=>{document.body.classList.remove('print-mode'); show(localStorage.getItem('route')||'home');}, 250);});
+</script>
+</body>
+</html>
